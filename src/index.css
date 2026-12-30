@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 14% 12%, rgba(244, 63, 94, 0.14), transparent 38%),
+      radial-gradient(circle at 86% 16%, rgba(99, 102, 241, 0.15), transparent 40%),
+      radial-gradient(circle at 50% 88%, rgba(245, 158, 11, 0.10), transparent 45%),
+      #12101b;
+  }
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+@keyframes floatUpSticker {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.4) rotate(-10deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -25px) scale(1.15) rotate(6deg);
+  }
+  75% {
+    opacity: 0.95;
+    transform: translate(calc(-50% + var(--drift-x, 24px)), -160px) scale(1) rotate(-6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--drift-x, 36px)), -230px) scale(0.75) rotate(8deg);
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes cardRevealPop {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateY(85deg) scale(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(-6deg) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-sticker-float {
+  animation: floatUpSticker 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-tap-ripple {
+  animation: rippleExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-card-reveal {
+  animation: cardRevealPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gentle-pulse {
+  animation: gentlePulse 2.4s ease-in-out infinite;
+}
+
+/* Cozy receipt jagged edge */
+.receipt-zigzag {
+  background-image: linear-gradient(135deg, #faf7f2 25%, transparent 25%),
+    linear-gradient(225deg, #faf7f2 25%, transparent 25%);
+  background-position: 0 0;
+  background-size: 16px 16px;
+}
+
+/* Custom range slider */
+input[type='range'].cozy-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+input[type='range'].cozy-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fb7185, #f43f5e);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 14px rgba(244, 63, 94, 0.5);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].cozy-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
